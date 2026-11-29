@@ -55,7 +55,7 @@ export function renderSocialImage(size: { width: number; height: number }) {
               borderRadius: 8,
             }}
           >
-            Full-stack developer
+            {SITE.role}
           </div>
         </div>
         <div
@@ -67,7 +67,7 @@ export function renderSocialImage(size: { width: number; height: number }) {
             maxWidth: 940,
           }}
         >
-          Sign-ins, payments and dashboards for small businesses and schools.
+          {SITE.tagline}
         </div>
       </div>
     </div>,

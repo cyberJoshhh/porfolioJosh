@@ -11,7 +11,8 @@ interface StyleProps {
 const BASE =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold uppercase tracking-[0.06em] leading-none transition-colors duration-150";
 
-function styles({ variant = "accent", className = "" }: StyleProps): string {
+/** The button classes, for elements that need to be a framework link (next/link). */
+export function buttonStyles({ variant = "accent", className = "" }: StyleProps = {}): string {
   const look =
     variant === "accent"
       ? "bg-accent text-night hover:bg-accent-deep"
@@ -28,7 +29,7 @@ export function ButtonLink({ variant, className, ...rest }: LinkProps) {
     <a
       {...rest}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={styles({ variant, className })}
+      className={buttonStyles({ variant, className })}
     />
   );
 }
@@ -36,5 +37,5 @@ export function ButtonLink({ variant, className, ...rest }: LinkProps) {
 type ButtonProps = StyleProps & ButtonHTMLAttributes<HTMLButtonElement>;
 
 export function Button({ variant, className, ...rest }: ButtonProps) {
-  return <button {...rest} className={styles({ variant, className })} />;
+  return <button {...rest} className={buttonStyles({ variant, className })} />;
 }

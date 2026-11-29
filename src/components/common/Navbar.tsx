@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Asterisk } from "@/components/ui/Asterisk";
 import { ButtonLink } from "@/components/ui/Button";
@@ -11,10 +12,10 @@ import { useActiveSection } from "@/hooks/useActiveSection";
 // sticking to the last linked section.
 const SECTION_IDS = [
   "top",
-  ...NAV_LINKS.map((link) => link.href.replace("#", "")),
-  "skills",
+  ...NAV_LINKS.map((link) => link.href.replace("/#", "")),
+  "services",
+  "highlights",
   "process",
-  "faq",
 ];
 
 // The nav links sit in the bar from this width up (Tailwind's lg). Below it
@@ -71,19 +72,19 @@ export function Navbar() {
         }`}
       >
         <div className="max-w-page mx-auto flex h-[4.5rem] items-center justify-between gap-4 px-5 sm:px-8">
-          <a
-            href="#top"
+          <Link
+            href="/#top"
             onClick={closeMenu}
             className="flex items-center gap-2 text-lg font-semibold tracking-[0.06em] uppercase"
             aria-label={`${SITE.name}, back to top`}
           >
             <Asterisk filled className="text-accent size-6" />
             {firstName}
-          </a>
+          </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
             {NAV_LINKS.map((link) => {
-              const isActive = link.href === `#${activeId}`;
+              const isActive = link.href === `/#${activeId}`;
               return (
                 <a
                   key={link.href}
@@ -101,7 +102,7 @@ export function Navbar() {
 
           <div className="flex items-center gap-3">
             <div className="hidden sm:block">
-              <ButtonLink href="#contact" onClick={closeMenu} className="min-h-11 px-5">
+              <ButtonLink href="/#contact" onClick={closeMenu} className="min-h-11 px-5">
                 {CONTACT.ctaLabel}
               </ButtonLink>
             </div>
@@ -132,7 +133,7 @@ export function Navbar() {
           >
             <ul className="max-w-page mx-auto px-5 py-3 sm:px-8">
               {NAV_LINKS.map((link) => {
-                const isActive = link.href === `#${activeId}`;
+                const isActive = link.href === `/#${activeId}`;
                 return (
                   <li key={link.href}>
                     <a
@@ -151,7 +152,7 @@ export function Navbar() {
             </ul>
 
             <div className="px-5 pb-5 sm:hidden">
-              <ButtonLink href="#contact" onClick={closeMenu} className="w-full">
+              <ButtonLink href="/#contact" onClick={closeMenu} className="w-full">
                 {CONTACT.ctaLabel}
               </ButtonLink>
             </div>

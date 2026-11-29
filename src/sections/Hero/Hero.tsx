@@ -90,7 +90,7 @@ export function Hero() {
             {HERO.greeting}
           </p>
 
-          <h1 style={style(2)} className="rise heading mt-4 text-[clamp(2.6rem,6vw,4.6rem)]">
+          <h1 style={style(2)} className="rise heading mt-4 text-[clamp(2rem,4.4vw,3.4rem)]">
             {HERO.title.before}{" "}
             <span className="accent block text-[1.08em] leading-[1.02]">
               {/* Each word stays whole, so "back-end" never breaks at its hyphen. */}
@@ -108,9 +108,9 @@ export function Hero() {
           </p>
 
           <div style={style(4)} className="rise mt-9 flex flex-wrap items-center gap-x-7 gap-y-5">
-            <ButtonLink href="#contact">{HERO.primaryCta}</ButtonLink>
+            <ButtonLink href="#work">{HERO.primaryCta}</ButtonLink>
             <a
-              href="#work"
+              href="#contact"
               className="group text-accent inline-flex items-center gap-3 text-sm font-semibold tracking-[0.06em] uppercase"
             >
               <span className="border-accent group-hover:bg-accent group-hover:text-night grid size-12 place-items-center rounded-full border transition-colors">

@@ -4,7 +4,7 @@ import { PROCESS } from "@/constants/site";
 
 export function Process() {
   return (
-    <section id="process" className="relative overflow-hidden py-24 sm:py-28">
+    <section id="process" className="bg-coal relative overflow-hidden py-24 sm:py-28">
       <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
       <Sparkle className="top-24 right-[8%] size-5" delay={0.4} />
       <Sparkle className="bottom-16 left-[30%] size-3" delay={1.8} />
@@ -14,9 +14,9 @@ export function Process() {
         {/* A real sequence, so the step numbers carry meaning. */}
         <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PROCESS.steps.map((step, index) => (
-            <li key={step.title} className="border-line bg-coal rounded-lg border p-7">
+            <li key={step.title} className="border-line bg-smoke rounded-lg border p-7">
               <span aria-hidden className="accent text-accent text-5xl leading-none">
-                {index + 1}
+                {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="heading mt-5 text-lg">{step.title}</h3>
               <p className="text-ash mt-3 text-[0.95rem]">{step.body}</p>

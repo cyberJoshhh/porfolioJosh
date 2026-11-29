@@ -1,4 +1,4 @@
-import { FOOTER, ROLES, SITE } from "@/constants/site";
+import { LINKS, ROLES, SITE } from "@/constants/site";
 import { skills } from "@/data/skills";
 
 /*
@@ -6,7 +6,7 @@ import { skills } from "@/data/skills";
  * the site, so it can never drift from what visitors read:
  *  - jobTitle    <- ROLES
  *  - knowsAbout  <- every item in src/data/skills.ts
- *  - sameAs      <- the GitHub link shown in the footer
+ *  - sameAs      <- the GitHub (and LinkedIn, once set) links shown in the footer
  *
  * Deliberately left out: email and phone (spam), an employer, education, and a
  * photo URL (no stable public URL).
@@ -34,7 +34,7 @@ export const structuredData = {
       description: SITE.description,
       jobTitle: [...ROLES],
       knowsAbout: skills.flatMap((category) => category.items),
-      sameAs: [FOOTER.github.href],
+      sameAs: [LINKS.github.href, LINKS.linkedin.href].filter((href) => href !== ""),
       mainEntityOfPage: SITE.url,
     },
   ],
