@@ -6,7 +6,7 @@ import { Asterisk } from "@/components/ui/Asterisk";
 import { Button } from "@/components/ui/Button";
 import { Glow, Sparkle } from "@/components/ui/Decor";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CONTACT, CONTACT_SECTION as C } from "@/constants/site";
+import { CONTACT, CONTACT_SECTION as C, LINKS } from "@/constants/site";
 
 const LABEL = "block text-sm font-medium";
 const FIELD =
@@ -23,7 +23,6 @@ const FIELD =
  */
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || CONTACT.web3formsKey;
 const ENDPOINT = "https://api.web3forms.com/submit";
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Status = "idle" | "sending" | "success" | "error" | "mailOpened";
 
@@ -32,8 +31,8 @@ function readFields(form: HTMLFormElement) {
   const field = (key: string) => String(data.get(key) ?? "").trim();
   return {
     name: field("name"),
-    business: field("business"),
-    reach: field("reach"),
+    email: field("email"),
+    organization: field("organization"),
     message: field("message"),
     // A hidden checkbox no person can see or tick. Bots fill in everything.
     caughtBot: field("botcheck") !== "",
@@ -45,8 +44,8 @@ type Fields = ReturnType<typeof readFields>;
 function openMailApp(fields: Fields) {
   const lines = [
     `Name: ${fields.name}`,
-    fields.business ? `Business: ${fields.business}` : "",
-    `Reach me at: ${fields.reach}`,
+    fields.organization ? `Company or organization: ${fields.organization}` : "",
+    `Email: ${fields.email}`,
     "",
     fields.message,
   ].filter((line, i) => line !== "" || i === 3);
@@ -84,11 +83,10 @@ export function Contact() {
           access_key: ACCESS_KEY,
           subject: C.subject,
           name: fields.name,
-          business: fields.business || "(not given)",
-          reach: fields.reach,
+          organization: fields.organization || "(not given)",
           message: fields.message,
-          // If they gave an email address, replying from the inbox goes to them.
-          ...(EMAIL_PATTERN.test(fields.reach) ? { email: fields.reach } : {}),
+          // Replying from the inbox goes to the visitor.
+          email: fields.email,
         }),
       });
       const result = (await response.json()) as { success?: boolean };
@@ -103,6 +101,9 @@ export function Contact() {
       setStatus("error");
     }
   }
+
+  // A profile with no URL set is left out rather than shown broken.
+  const profileLinks = [LINKS.github, LINKS.linkedin].filter((link) => link.href !== "");
 
   const sending = status === "sending";
   const statusText =
@@ -164,6 +165,28 @@ export function Contact() {
               </li>
             ) : null}
           </ul>
+
+          {profileLinks.length > 0 ? (
+            <div className="mt-8">
+              <p className="text-ash text-xs font-semibold tracking-[0.08em] uppercase">
+                {C.linksLabel}
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-3">
+                {profileLinks.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="border-line hover:border-accent hover:text-accent inline-flex min-h-11 items-center rounded-md border px-4 text-sm font-medium transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
 
         <form
@@ -183,14 +206,33 @@ export function Contact() {
           <div className="grid gap-5 sm:grid-cols-2">
             <label className={LABEL}>
               {C.fields.name}
-              <input name="name" type="text" required autoComplete="name" className={FIELD} />
+              <input
+                name="name"
+                type="text"
+                required
+                autoComplete="name"
+                placeholder={C.fields.namePlaceholder}
+                className={FIELD}
+              />
             </label>
             <label className={LABEL}>
-              {C.fields.business}{" "}
-              <span className="text-ash font-normal">({C.fields.businessHint})</span>
-              <input name="business" type="text" autoComplete="organization" className={FIELD} />
+              {C.fields.email}
+              <input
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder={C.fields.emailPlaceholder}
+                className={FIELD}
+              />
             </label>
           </div>
+
+          <label className={LABEL}>
+            {C.fields.organization}{" "}
+            <span className="text-ash font-normal">({C.fields.organizationHint})</span>
+            <input name="organization" type="text" autoComplete="organization" className={FIELD} />
+          </label>
 
           <label className={LABEL}>
             {C.fields.message}
@@ -199,17 +241,6 @@ export function Contact() {
               required
               rows={5}
               placeholder={C.fields.messagePlaceholder}
-              className={FIELD}
-            />
-          </label>
-
-          <label className={LABEL}>
-            {C.fields.reach}
-            <input
-              name="reach"
-              type="text"
-              required
-              placeholder={C.fields.reachPlaceholder}
               className={FIELD}
             />
           </label>

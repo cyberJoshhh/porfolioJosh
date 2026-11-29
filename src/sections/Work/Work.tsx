@@ -1,7 +1,9 @@
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { Asterisk } from "@/components/ui/Asterisk";
-import { ButtonLink } from "@/components/ui/Button";
+import { buttonStyles } from "@/components/ui/Button";
 import { Glow } from "@/components/ui/Decor";
+import { ProjectImage } from "@/components/ui/ProjectImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WORK } from "@/constants/site";
 import { projects } from "@/data/projects";
@@ -18,95 +20,75 @@ export function Work() {
 
       <div className="max-w-page relative mx-auto px-5 sm:px-8">
         <SectionHeading eyebrow={WORK.eyebrow} title={WORK.title} align="center" />
-        <p className="text-ash mx-auto mt-5 max-w-[32rem] text-center">{WORK.intro}</p>
+        <p className="text-ash mx-auto mt-5 max-w-[34rem] text-center">{WORK.intro}</p>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => {
-            const links = project.links.filter((link) => link.href !== "#");
-            const [liveLink, ...otherLinks] = links;
+            const liveLink = project.links.find((link) => link.href !== "#");
 
             return (
-              <article
+              <li
                 key={project.id}
-                id={`work-${project.id}`}
                 className="border-line bg-smoke flex flex-col overflow-hidden rounded-lg border"
               >
-                {/* Screenshot, or a titled placeholder until there is one. */}
-                <div className="border-line bg-night relative aspect-[16/9] border-b">
-                  {project.image ? (
-                    <Image
-                      src={project.image.src}
-                      alt={project.image.alt}
-                      fill
-                      sizes="(min-width: 1024px) 34rem, 100vw"
-                      className="object-cover object-top"
-                    />
-                  ) : (
-                    <div
-                      aria-hidden
-                      className="absolute inset-0 flex items-end justify-between gap-6 p-7"
-                    >
-                      <p className="accent text-accent max-w-[14ch] text-3xl leading-[1.05] sm:text-4xl">
-                        {project.title}
-                      </p>
-                      <Asterisk className="text-accent/60 size-16 shrink-0" />
-                    </div>
-                  )}
-                </div>
+                <ProjectImage
+                  project={project}
+                  sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw"
+                />
 
-                <div className="flex flex-1 flex-col p-7">
-                  <h3 className="heading text-xl sm:text-2xl">{project.title}</h3>
-                  <p className="text-ash mt-2">{project.summary}</p>
+                <article className="flex flex-1 flex-col p-6">
+                  <p className="text-accent text-xs font-semibold tracking-[0.08em] uppercase">
+                    {project.category}
+                  </p>
+                  <h3 className="heading mt-2 text-xl">{project.title}</h3>
+                  <p className="text-ash mt-3 text-[0.95rem]">{project.summary}</p>
 
-                  <dl className="border-line mt-6 space-y-4 border-t pt-6 text-[0.95rem]">
-                    <div>
-                      <dt className="text-accent text-xs font-semibold tracking-[0.08em] uppercase">
-                        {WORK.labels.problem}
-                      </dt>
-                      <dd className="text-ash mt-1">{project.problem}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-accent text-xs font-semibold tracking-[0.08em] uppercase">
-                        {WORK.labels.built}
-                      </dt>
-                      <dd className="text-ash mt-1">{project.built}</dd>
-                    </div>
-                    {project.myPart ? (
-                      <div>
-                        <dt className="text-accent text-xs font-semibold tracking-[0.08em] uppercase">
-                          {WORK.labels.myPart}
-                        </dt>
-                        <dd className="text-ash mt-1">{project.myPart}</dd>
-                      </div>
-                    ) : null}
-                  </dl>
+                  {project.role ? (
+                    <p className="mt-4 text-[0.95rem]">
+                      <span className="text-ash">{WORK.roleLabel}: </span>
+                      {project.role}
+                    </p>
+                  ) : null}
 
-                  <ul aria-label="Built with" className="mt-6 flex flex-wrap gap-2">
+                  <ul aria-label="Built with" className="mt-5 flex flex-wrap gap-2">
                     {project.tools.map((tool) => (
                       <li
                         key={tool}
-                        className="bg-night rounded-md px-3 py-1.5 text-sm font-medium"
+                        className="bg-night rounded-md px-2.5 py-1 text-sm font-medium"
                       >
                         {tool}
                       </li>
                     ))}
                   </ul>
 
-                  {liveLink ? (
-                    <div className="mt-auto flex flex-wrap gap-3 pt-7">
-                      <ButtonLink href={liveLink.href}>{liveLink.label}</ButtonLink>
-                      {otherLinks.map((link) => (
-                        <ButtonLink key={link.label} href={link.href} variant="ghost">
-                          {link.label}
-                        </ButtonLink>
-                      ))}
+                  {/* The case-study button sits at the same height on every card. */}
+                  <div className="mt-auto pt-6">
+                    <Link
+                      href={`/projects/${project.id}`}
+                      aria-label={`${WORK.caseStudy}: ${project.title}`}
+                      className={buttonStyles({ className: "w-full px-5" })}
+                    >
+                      {WORK.caseStudy}
+                    </Link>
+                    <div className="mt-4 min-h-7 text-center">
+                      {liveLink ? (
+                        <a
+                          href={liveLink.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-accent inline-flex items-center gap-1.5 text-sm font-semibold tracking-[0.06em] uppercase underline-offset-4 hover:underline"
+                        >
+                          {liveLink.label}
+                          <ArrowUpRight aria-hidden className="size-4" />
+                        </a>
+                      ) : null}
                     </div>
-                  ) : null}
-                </div>
-              </article>
+                  </div>
+                </article>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

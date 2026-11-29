@@ -8,7 +8,9 @@ import { structuredData } from "@/lib/structuredData";
 import { About } from "@/sections/About/About";
 import { Contact } from "@/sections/Contact/Contact";
 import { Faq } from "@/sections/Faq/Faq";
+import { Background } from "@/sections/Background/Background";
 import { Hero } from "@/sections/Hero/Hero";
+import { Highlights } from "@/sections/Highlights/Highlights";
 import { Services } from "@/sections/Services/Services";
 import { Skills } from "@/sections/Skills/Skills";
 import { Process } from "@/sections/Process/Process";
@@ -42,6 +44,8 @@ export default function HomePage() {
         <Services />
         <Skills />
         <Work />
+        <Highlights />
+        <Background />
         <Process />
         <Faq />
         <Contact />
